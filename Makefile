@@ -3,7 +3,7 @@
 # Container runtime (docker or podman)
 CONTAINER_RUNTIME ?= docker
 IMAGE_NAME := github-copilot-cli
-IMAGE_TAG := 1.0.9
+IMAGE_TAG := 1.0.21
 CONTAINER_NAME := github-copilot-cli
 
 # Detect compose command

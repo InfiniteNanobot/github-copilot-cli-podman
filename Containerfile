@@ -32,7 +32,7 @@ COPY --from=tini /tini /tini
 COPY ./_entry.sh /usr/local/bin/entrypoint.sh
 RUN chmod 755 /usr/local/bin/entrypoint.sh
 
-ARG COPILOT_CLI_VERSION=1.0.9
+ARG COPILOT_CLI_VERSION=1.0.21
 RUN dnf install -y git \
     && dnf groupinstall -y "Development Tools" \
     && curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
