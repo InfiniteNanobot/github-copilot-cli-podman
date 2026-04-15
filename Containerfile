@@ -32,8 +32,10 @@ COPY --from=tini /tini /tini
 COPY ./_entry.sh /usr/local/bin/entrypoint.sh
 RUN chmod 755 /usr/local/bin/entrypoint.sh
 
-ARG COPILOT_CLI_VERSION=1.0.21
-RUN dnf install -y git \
+ARG COPILOT_CLI_VERSION=1.0.25
+RUN dnf install -y git 'dnf-command(config-manager)' \
+  && dnf config-manager --add-repo https://cli.github.com/packages/rpm/gh-cli.repo \
+  && dnf install -y gh \
     && dnf groupinstall -y "Development Tools" \
     && curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
 
