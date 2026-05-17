@@ -39,7 +39,7 @@ RUN dnf install -y 'dnf-command(config-manager)' \
   && dnf config-manager --set-enabled crb \
   && dnf config-manager --add-repo https://cli.github.com/packages/rpm/gh-cli.repo \
   && dnf groupinstall -y "Development Tools" \
-  && dnf install -y git poppler-utils gh curl tar gzip \
+  && dnf install -y git poppler-utils gh tar gzip \
     openssl-devel readline-devel zlib-devel libyaml-devel libffi-devel \
     gdbm-devel ncurses-devel \
   && curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
