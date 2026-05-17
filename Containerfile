@@ -32,7 +32,7 @@ COPY --from=tini /tini /tini
 COPY ./_entry.sh /usr/local/bin/entrypoint.sh
 RUN chmod 755 /usr/local/bin/entrypoint.sh
 
-ARG COPILOT_CLI_VERSION=1.0.44
+ARG COPILOT_CLI_VERSION=1.0.48
 RUN dnf install -y git 'dnf-command(config-manager)' poppler-utils \
   && dnf config-manager --add-repo https://cli.github.com/packages/rpm/gh-cli.repo \
   && dnf install -y gh \
@@ -47,4 +47,3 @@ RUN cargo install --locked --bin jj jj-cli \
 
 ENTRYPOINT ["/tini", "--", "entrypoint.sh"]
 CMD ["bash"]
-

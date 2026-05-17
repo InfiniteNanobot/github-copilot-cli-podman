@@ -2,7 +2,7 @@
 
 services:
   github-copilot-cli:
-    image: github-copilot-cli:1.0.44
+    image: github-copilot-cli:1.0.48
     build:
       context: .
       dockerfile: Containerfile
@@ -14,4 +14,3 @@ services:
     environment:
       TZ: Asia/Tokyo
     tty: true
-
