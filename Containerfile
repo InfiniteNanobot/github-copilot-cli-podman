@@ -32,7 +32,7 @@ COPY --from=tini /tini /tini
 COPY ./_entry.sh /usr/local/bin/entrypoint.sh
 RUN chmod 755 /usr/local/bin/entrypoint.sh
 
-ARG COPILOT_CLI_VERSION=1.0.48
+ARG COPILOT_CLI_VERSION=1.0.51
 ARG RUBY_VERSION=4.0.3
 ARG RUBY_DOWNLOAD_SHA256=77964acc370d5c8375b9502e5ba6c13c03ef91ab9eb9f521c84fb42b9c9a6b0f
 RUN dnf install -y 'dnf-command(config-manager)' \
