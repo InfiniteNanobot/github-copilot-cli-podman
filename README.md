@@ -1,10 +1,10 @@
 # github-copilot-cli-podman
 
-This repository provides a setup to run the GitHub Copilot CLI, Jujutsu `jj-cli`, and Ruby safely and easily inside a Docker or Podman container. You can use the full functionality of these tools in an isolated environment without cluttering your host system.
+This repository provides a setup to run the GitHub Copilot CLI safely and easily inside a Docker or Podman container. You can use the CLI in an isolated environment without cluttering your host system.
 
 ## Features
 
-- **Isolated Environment**: Encapsulates the GitHub Copilot CLI, Jujutsu (`jj-cli`), Ruby, and their dependencies (Deno, Cargo) within a container.
+- **Isolated Environment**: Encapsulates the GitHub Copilot CLI and its Deno runtime dependency within a container.
 - **Portability**: Replicate the setup easily on any machine using Docker or Podman.
 - **Makefile Integration**: Use a unified `Makefile` for building, starting, stopping, and accessing the container using either Docker or Podman seamlessly.
 
@@ -30,11 +30,9 @@ This repository provides a setup to run the GitHub Copilot CLI, Jujutsu `jj-cli`
    ```bash
    make shell
    ```
-   Once inside the container, you can check the versions of installed tools:
+   Once inside the container, you can check the installed CLI version:
    ```bash
    copilot --version
-   jj --version
-   ruby --version
    ```
 
 4. You can start the interactive mode of GitHub Copilot CLI inside the container:
@@ -87,4 +85,4 @@ make prune
 
 ## Customization and Development
 
-You can edit the `Containerfile` to change the Deno version (via `DENO_VERSION`), Ruby version (via `RUBY_VERSION`), or adjust the installed tools. To upgrade or downgrade the GitHub Copilot CLI, you can change the `COPILOT_CLI_VERSION` build argument.
+You can edit the `Containerfile` to change the Deno version (via `DENO_VERSION`). To upgrade or downgrade the GitHub Copilot CLI, change the `COPILOT_CLI_VERSION` build argument.
