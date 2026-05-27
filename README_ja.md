@@ -1,10 +1,10 @@
 # github-copilot-cli-podman
 
-このリポジトリは、GitHub Copilot CLI、Jujutsu `jj-cli`、Ruby を Docker または Podman コンテナ内で安全かつ簡単に実行するためのセットアップを提供します。ホストシステムを汚すことなく、隔離された環境でこれらのツールの全機能を利用できます。
+このリポジトリは、GitHub Copilot CLI を Docker または Podman コンテナ内で安全かつ簡単に実行するためのセットアップを提供します。ホストシステムを汚すことなく、隔離された環境で CLI を利用できます。
 
 ## 特徴
 
-- **隔離された環境**: GitHub Copilot CLI、Jujutsu (`jj-cli`)、Ruby、およびそれらの依存関係（Deno、Cargo）をコンテナ内にカプセル化します。
+- **隔離された環境**: GitHub Copilot CLI と、その実行に必要な Deno ランタイムをコンテナ内にカプセル化します。
 - **ポータビリティ**: Docker や Podman を使用して、どのマシンでも簡単にセットアップを複製できます。
 - **Makefile の統合**: 統合された `Makefile` を使用して、Docker または Podman のいずれかを使ってシームレスにコンテナのビルド、起動、停止、アクセスを行うことができます。
 
@@ -30,11 +30,9 @@
    ```bash
    make shell
    ```
-   コンテナ内に入ったら、インストールされたツールのバージョンを確認できます。
+   コンテナ内に入ったら、インストールされた CLI のバージョンを確認できます。
    ```bash
    copilot --version
-   jj --version
-   ruby --version
    ```
 
 4. コンテナ内で GitHub Copilot CLI のインタラクティブモードを起動できます。
@@ -87,4 +85,4 @@ make prune
 
 ## カスタマイズと開発
 
-`Containerfile` を編集することで、Deno のバージョン（`DENO_VERSION` 経由）、Ruby のバージョン（`RUBY_VERSION` 経由）を変更したり、インストールするツールを調整したりできます。GitHub Copilot CLI のアップグレードやダウングレードを行うには、`COPILOT_CLI_VERSION` のビルド引数を変更します。
+`Containerfile` を編集することで、Deno のバージョン（`DENO_VERSION` 経由）を変更できます。GitHub Copilot CLI のアップグレードやダウングレードを行うには、`COPILOT_CLI_VERSION` のビルド引数を変更します。

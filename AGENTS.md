@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-This repository provides a containerized environment for running the GitHub Copilot CLI. The container is based on AlmaLinux 9.4 and includes Deno, Rust toolchain, jj (Jujutsu VCS), gh (GitHub CLI), and the GitHub Copilot CLI itself.
+This repository provides a containerized environment for running the GitHub Copilot CLI. The container is based on AlmaLinux 9.4 and includes Deno plus the GitHub Copilot CLI itself.
 
 ## Repository Structure
 
@@ -58,7 +58,7 @@ make build CONTAINER_RUNTIME=podman
 - **Init system:** tini
 - **Working directory:** `/workspace/` (host repo mounted via volume)
 - **Timezone:** Asia/Tokyo
-- **Installed tools:** git, Development Tools (gcc etc.), poppler-utils, Deno, Rust/Cargo, jj (Jujutsu), gh (GitHub CLI), GitHub Copilot CLI
+- **Installed tools:** Deno, GitHub Copilot CLI
 - **GitHub Copilot CLI install method:** `deno install --global --allow-all npm:@github/copilot@<version>`
 
 ## Development Notes
