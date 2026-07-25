@@ -1,4 +1,4 @@
-ARG DENO_VERSION=2.7.7
+ARG DENO_VERSION=2.9.3
 ARG BIN_IMAGE=denoland/deno:bin-${DENO_VERSION}
 
 FROM ${BIN_IMAGE} AS bin
@@ -12,7 +12,7 @@ RUN curl -fsSL https://github.com/krallin/tini/releases/download/v${TINI_VERSION
     --output /tini \
   && chmod +x /tini
 
-FROM almalinux:9.4
+FROM almalinux:10.2
 
 RUN useradd --uid 1993 --user-group deno \
   && mkdir /deno-dir/ \
