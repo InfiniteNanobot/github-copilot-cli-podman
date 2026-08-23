@@ -65,3 +65,15 @@ make build CONTAINER_RUNTIME=podman
 
 - The container mounts the host repository at `/workspace/` — changes inside the container are reflected on the host.
 - After changing any version or Containerfile content, run `make rebuild` (or `make clean build up`) to apply changes.
+- Keep `README.md` and `README_ja.md` up to date when user-facing behavior or documented usage changes. Do not add version-specific documentation when the existing version-neutral guidance remains accurate.
+
+## Git Commit Conventions
+
+- Group related changes into commits at an appropriate granularity.
+- Use a concise commit message with an emoji that clearly states the intent or reason for the change, rather than merely listing the files or implementation details.
+- When creating commits through pi, include these trailers using the current model name and pi-coding-agent version:
+
+  ```text
+  Co-Authored-By: ${Model Name} <noreply@pi.dev>
+  Generated-By: pi ${version of pi-coding-agent}
+  ```

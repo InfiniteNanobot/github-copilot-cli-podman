@@ -2,7 +2,7 @@
 
 services:
   github-copilot-cli:
-    image: github-copilot-cli:1.0.78
+    image: github-copilot-cli:1.0.80
     build:
       context: .
       dockerfile: Containerfile
