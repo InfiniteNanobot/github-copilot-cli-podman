@@ -74,6 +74,6 @@ make build CONTAINER_RUNTIME=podman
 - When creating commits through pi, include these trailers using the current model name and pi-coding-agent version:
 
   ```text
-  Co-Authored-By: ${モデル名} <noreply@pi.dev>
-  Generated-By: pi ${pi-coding-agentのバージョン番号}
+  Co-Authored-By: ${Model Name} <noreply@pi.dev>
+  Generated-By: pi ${version of pi-coding-agent}
   ```
