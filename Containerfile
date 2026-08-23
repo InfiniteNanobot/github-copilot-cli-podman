@@ -32,7 +32,7 @@ COPY --from=tini /tini /tini
 COPY ./_entry.sh /usr/local/bin/entrypoint.sh
 RUN chmod 755 /usr/local/bin/entrypoint.sh
 
-ARG COPILOT_CLI_VERSION=1.0.78
+ARG COPILOT_CLI_VERSION=1.0.80
 RUN deno install --global --allow-all npm:@github/copilot@${COPILOT_CLI_VERSION}
 
 ENTRYPOINT ["/tini", "--", "entrypoint.sh"]
