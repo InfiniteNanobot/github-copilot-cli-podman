@@ -59,7 +59,7 @@ make build CONTAINER_RUNTIME=podman
 - **Working directory:** `/workspace/` (host repo mounted via volume)
 - **Timezone:** Asia/Tokyo
 - **Installed tools:** Deno, GitHub Copilot CLI
-- **GitHub Copilot CLI install method:** `deno install --global --allow-all npm:@github/copilot@<version>`
+- **GitHub Copilot CLI install method:** `curl -fsSL https://gh.io/copilot-install | VERSION=<version> bash`
 
 ## Development Notes
 
