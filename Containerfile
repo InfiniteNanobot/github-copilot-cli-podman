@@ -32,7 +32,7 @@ COPY --from=tini /tini /tini
 COPY ./_entry.sh /usr/local/bin/entrypoint.sh
 RUN chmod 755 /usr/local/bin/entrypoint.sh
 
-ARG COPILOT_CLI_VERSION=1.0.98
+ARG COPILOT_CLI_VERSION=1.0.103
 RUN curl -fsSL https://gh.io/copilot-install | VERSION=${COPILOT_CLI_VERSION} bash
 
 ENTRYPOINT ["/tini", "--", "entrypoint.sh"]
